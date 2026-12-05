@@ -10,8 +10,8 @@ return {
 		enabled = true,
 		config = function()
 			require("minuet").setup({
-				-- provider = "openai_fim_compatible",
-				provider = "codestral",
+				provider = "openai_fim_compatible",
+				-- provider = "codestral",
 				-- provider = "gemini",
 				n_completions = 1, -- 本地单卡设 1 避免 Ollama 排队推理，延迟最低
 				context_window = 4144, -- 兼顾上下文理解与 10GB 显存响应速度
