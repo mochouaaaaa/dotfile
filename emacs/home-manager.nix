@@ -3,7 +3,7 @@
 {
   programs.emacs = {
     enable = true;
-    # Use the platform-appropriate package in the calling system.
+    # Select a platform-appropriate build in the importing system if needed.
     package = pkgs.emacs;
     extraPackages = epkgs: with epkgs; [
       catppuccin-theme
@@ -50,6 +50,6 @@
     fd
   ];
 
-  # Link the repository's Emacs config to ~/.config/emacs.
-  xdg.configFile."emacs".source = ./emacs;
+  # This module lives inside emacs/; link this directory to ~/.config/emacs.
+  xdg.configFile."emacs".source = ./.;
 }
