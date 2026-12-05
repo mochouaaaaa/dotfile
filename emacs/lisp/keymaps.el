@@ -6,11 +6,11 @@
 (global-set-key (kbd "s-k") #'windmove-up)
 (global-set-key (kbd "s-l") #'windmove-right)
 
-;; Super + Shift + H/J/K/L: resize the selected window.
-(global-set-key (kbd "s-H") #'shrink-window-horizontally)
-(global-set-key (kbd "s-L") #'enlarge-window-horizontally)
-(global-set-key (kbd "s-J") #'shrink-window)
-(global-set-key (kbd "s-K") #'enlarge-window)
+;; Ctrl + Shift + H/J/K/L: resize windows, matching the Neovim setup.
+(global-set-key (kbd "C-S-h") #'shrink-window-horizontally)
+(global-set-key (kbd "C-S-l") #'enlarge-window-horizontally)
+(global-set-key (kbd "C-S-j") #'shrink-window)
+(global-set-key (kbd "C-S-k") #'enlarge-window)
 
 (global-set-key (kbd "s-s") #'save-buffer)
 (global-set-key (kbd "s-w") #'kill-current-buffer)
