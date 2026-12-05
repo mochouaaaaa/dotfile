@@ -30,41 +30,59 @@ hl.on("window.open", function(w)
 	if w.class ~= "firefox" then
 		return
 	end
-	if w.initial_title ~= "Mozilla Firefox" then
-		return
-	end
-
-	local ff_windows = hl.get_windows { class = "^firefox$" }
-	if #ff_windows <= 1 then
-		return
-	end
-
-	hl.dispatch(hl.dsp.window.float { action = "set", window = w })
 
 	local sub
-	sub = hl.on("window.title", function(tw)
+
+	local function check_title(tw)
 		if tw.address ~= w.address then
 			return
 		end
+
+		local title = tw.title or ""
+
 		if
-			tw.title == ""
-			or tw.title == "Mozilla Firefox"
-			or tw.title == "about:blank"
-			or tw.title:match("^about:.*Mozilla Firefox$")
+			title == ""
+			or title == "Mozilla Firefox"
+			or title == "about:blank"
+			or title:match("^about:.*Mozilla Firefox$")
 		then
 			return
 		end
 
-		sub:remove()
-
-		if tw.title:match("^Extension:") then
-			hl.dispatch(hl.dsp.window.resize { x = 800, y = 600, window = tw })
-			hl.dispatch(hl.dsp.window.center { window = tw })
-			hl.dispatch(hl.dsp.focus { window = tw })
-		else
-			hl.dispatch(hl.dsp.window.float { action = "unset", window = tw })
+		-- 只处理 Bitwarden 扩展窗口
+		if not title:find("Bitwarden Password Manager", 1, true) then
+			return
 		end
-	end)
+
+		if not title:match("^扩展：") and not title:match("^扩展:") and not title:match("^Extension:") then
+			return
+		end
+
+		if sub then
+			sub:remove()
+		end
+
+		hl.dispatch(hl.dsp.window.float({
+			action = "set",
+			window = tw,
+		}))
+
+		hl.dispatch(hl.dsp.window.resize({
+			x = 800,
+			y = 600,
+			window = tw,
+		}))
+
+		hl.dispatch(hl.dsp.window.center({
+			window = tw,
+		}))
+	end
+
+	-- 检查当前标题
+	check_title(w)
+
+	-- 等待后续标题变化
+	sub = hl.on("window.title", check_title)
 end)
 
 -- Keep rules in one ordered list; later matches can refine earlier settings.
@@ -337,6 +355,16 @@ local window_rules = {
 
 		float = true,
 		size = { "monitor_w*0.6", "monitor_h*0.7" },
+		no_screen_share = true,
+	},
+	{
+		name = "Bitwarden-rule-float",
+		match = {
+			class = "^firefox$",
+			title = "^扩展： \\(Bitwarden Password Manager\\) - Bitwarden — Mozilla Firefox$",
+		},
+		float = true,
+		size = { 480, 360 },
 		no_screen_share = true,
 	},
 	{

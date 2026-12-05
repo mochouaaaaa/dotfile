@@ -41,12 +41,10 @@ local global_keymaps = {
 	{ mainMod .. "+CTRL+F", hl.dsp.window.float() },
 	{ mainMod .. "+G", hl.dsp.group.toggle() },
 
-	-- HyprCapture: interactive region and window screenshots.
-	{ mainMod .. " + CTRL + a", function() hl.plugin.hyprcapture.open_editor("region", { clipboard = true }) end },
-	{
-		mainMod .. " + CTRL + s",
-		function() hl.plugin.hyprcapture.open_editor("window", { clipboard = true }) end,
-	},
+	-- HyprCapture screenshots and recording.
+	{ mainMod .. " + CTRL + a", function() hl.plugin.hyprcapture.open_editor("region") end },
+	{ mainMod .. " + CTRL + s", function() hl.plugin.hyprcapture.open_editor("window") end },
+	{ mainMod .. " + CTRL + r", function() hl.plugin.hyprcapture.record_toggle() end },
 
 	{ "CTRL+ALT+RETURN", hl.dsp.window.fullscreen() },
 	{ "CTRL+SHIFT+R", hl.dsp.layout("colresize +conf") },
