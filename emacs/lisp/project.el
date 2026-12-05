@@ -1,4 +1,4 @@
-;;; project.el --- Project navigation and file manager -*- lexical-binding: t; -*-
+;;; project-config.el --- Project navigation and file manager -*- lexical-binding: t; -*-
 
 (require 'project)
 
@@ -13,5 +13,5 @@
   :config
   (dirvish-override-dired-mode 1))
 
-(provide 'project)
-;;; project.el ends here
+(provide 'project-config)
+;;; project-config.el ends here
