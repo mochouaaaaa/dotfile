@@ -46,5 +46,5 @@ The server command mappings in `lisp/lsp.el` are starting points; retain only se
 ## Platform notes
 
 - macOS GUI Emacs maps Command to `s-`; Linux uses `s-` for Super.
-- Terminal key delivery depends on kitty/terminal key mappings. Some `C-S-hjkl` combinations may be intercepted, so resizing is mapped to Super+Shift+HJKL here.
+- Super+HJKL moves between windows; Ctrl+Shift+HJKL resizes them. Terminal key delivery depends on kitty/terminal key mappings.
 - Native Tree-sitter requires Emacs 29+ and matching grammars. Emacs 30+ is recommended.
