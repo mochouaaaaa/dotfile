@@ -46,16 +46,16 @@
     "t"   '(:ignore t :which-key "Terminal")
     "tt"  '(vterm :which-key "Vterm")))
 
-;; Delete without replacing the unnamed register, like Vim's black-hole register.
-(defun mochou/evil-delete-to-black-hole (beg end type register)
-  "Delete the region from BEG to END without yanking it."
-  (interactive "<R><x>")
-  (let ((evil-this-register ?_))
-    (evil-delete beg end type ?_)))
+;; Evil's black-hole register: delete without overwriting the unnamed register.
+(evil-define-operator mochou/evil-delete-without-register (beg end type)
+  "Delete text from BEG to END without yanking it."
+  :motion evil-forward-char
+  (interactive "<R>")
+  (evil-delete beg end type ?_))
 
 (with-eval-after-load 'evil
-  (define-key evil-normal-state-map (kbd "d") #'evil-delete)
-  (define-key evil-visual-state-map (kbd "d") #'evil-delete)
+  (define-key evil-normal-state-map (kbd "d") #'mochou/evil-delete-without-register)
+  (define-key evil-visual-state-map (kbd "d") #'mochou/evil-delete-without-register)
   (define-key evil-normal-state-map (kbd "s-h") #'windmove-left)
   (define-key evil-normal-state-map (kbd "s-j") #'windmove-down)
   (define-key evil-normal-state-map (kbd "s-k") #'windmove-up)
