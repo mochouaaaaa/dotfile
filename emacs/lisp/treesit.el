@@ -1,4 +1,4 @@
-;;; treesit.el --- Native Tree-sitter modes -*- lexical-binding: t; -*-
+;;; treesit-config.el --- Native Tree-sitter modes -*- lexical-binding: t; -*-
 
 (when (and (fboundp 'treesit-available-p) (treesit-available-p))
   (setq treesit-font-lock-level 4)
@@ -17,5 +17,5 @@
     (add-to-list 'major-mode-remap-alist mapping)))
 
 ;; Grammar installation is intentionally external (Nix/system), not managed at runtime.
-(provide 'treesit)
-;;; treesit.el ends here
+(provide 'treesit-config)
+;;; treesit-config.el ends here
