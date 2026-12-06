@@ -14,7 +14,8 @@
 
 (global-set-key (kbd "s-s") #'save-buffer)
 (global-set-key (kbd "s-w") #'kill-current-buffer)
-(global-set-key (kbd "s-f") #'find-file)
+;; Search files in the current project and search project contents.
+(global-set-key (kbd "s-f") #'project-find-file)
 (global-set-key (kbd "s-S-f") #'consult-ripgrep)
 (global-set-key (kbd "s-b") #'consult-buffer)
 
@@ -24,3 +25,4 @@
 
 (provide 'keymaps)
 ;;; keymaps.el ends here
+

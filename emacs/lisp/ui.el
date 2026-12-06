@@ -29,7 +29,22 @@
 (use-package nerd-icons-completion
   :ensure t
   :hook (marginalia-mode . nerd-icons-completion-marginalia-setup)
-  :init (nerd-icons-completion-mode 1))
+  :config (nerd-icons-completion-mode 1))
+
+;; Set the editor text size and blend line numbers into the active theme.
+(set-face-attribute 'default nil :height 180)
+(defun mochou/sync-line-number-faces (&rest _)
+  (let ((foreground (face-attribute 'default :foreground nil t))
+        (background (face-attribute 'default :background nil t)))
+    (set-face-attribute 'line-number nil
+                        :foreground foreground
+                        :background background)
+    (set-face-attribute 'line-number-current-line nil
+                        :foreground foreground
+                        :background background)))
+
+(mochou/sync-line-number-faces)
+(advice-add 'load-theme :after #'mochou/sync-line-number-faces)
 
 ;; Keep modeline and floating UI visually unobtrusive.
 (set-face-attribute 'mode-line nil :box nil)

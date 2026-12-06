@@ -2,7 +2,8 @@
 
 (use-package eglot
   :ensure nil
-  :hook ((python-ts-mode . eglot-ensure)
+  :hook ((python-mode . eglot-ensure)
+         (python-ts-mode . eglot-ensure)
          (go-ts-mode . eglot-ensure)
          (nix-mode . eglot-ensure)
          (lua-mode . eglot-ensure)
@@ -13,6 +14,7 @@
          (rust-ts-mode . eglot-ensure))
   :config
   (setq eglot-autoshutdown t
+        eglot-sync-connect nil
         eglot-send-changes-idle-time 0.5
         eglot-extend-to-xref t)
   (add-to-list 'eglot-server-programs
@@ -22,7 +24,7 @@
   (add-to-list 'eglot-server-programs
                '((go-mode go-ts-mode) . ("gopls")))
   (add-to-list 'eglot-server-programs
-               '((python-mode python-ts-mode) . ("ty" "server")))
+               '((python-base-mode :language-id "python") . ("ty" "server")))
   (add-to-list 'eglot-server-programs
                '((typescript-ts-mode tsx-ts-mode js-ts-mode) . ("vtsls" "--stdio"))))
 

@@ -46,20 +46,11 @@
     "t"   '(:ignore t :which-key "Terminal")
     "tt"  '(vterm :which-key "Vterm")))
 
-;; Evil's black-hole register: delete without overwriting the unnamed register.
-(evil-define-operator mochou/evil-delete-without-register (beg end type)
-  "Delete text from BEG to END without yanking it."
-  :motion evil-forward-char
-  (interactive "<R>")
-  (evil-delete beg end type ?_))
-
 (with-eval-after-load 'evil
-  (define-key evil-normal-state-map (kbd "d") #'mochou/evil-delete-without-register)
-  (define-key evil-visual-state-map (kbd "d") #'mochou/evil-delete-without-register)
   (define-key evil-normal-state-map (kbd "s-h") #'windmove-left)
   (define-key evil-normal-state-map (kbd "s-j") #'windmove-down)
   (define-key evil-normal-state-map (kbd "s-k") #'windmove-up)
   (define-key evil-normal-state-map (kbd "s-l") #'windmove-right))
 
-(provide 'evil)
-;;; evil.el ends here
+(provide 'evil-config)
+;;; evil-config.el ends here

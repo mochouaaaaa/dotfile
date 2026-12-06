@@ -11,7 +11,7 @@
         completion-category-defaults nil
         completion-category-overrides
         '((file (styles partial-completion))
-          (project-file (styles orderless))))
+          (project-file (styles orderless)))))
 
 (use-package marginalia
   :ensure t
@@ -36,6 +36,10 @@
         corfu-preselect 'prompt
         corfu-quit-no-match 'separator)
   :config
+  (define-key corfu-map (kbd "s-j") #'corfu-next)
+  (define-key corfu-map (kbd "s-k") #'corfu-previous)
+  (define-key corfu-map (kbd "C-j") #'corfu-next)
+  (define-key corfu-map (kbd "C-k") #'corfu-previous)
   (global-corfu-mode 1))
 
 (use-package cape
