@@ -231,26 +231,6 @@ local M = {
         -- 	{ "<leader>P", "<cmd>PasteImage<cr>", desc = "Paste image from system clipboard" },
         -- },
     },
-    {
-        "let-def/texpresso.vim",
-        enabled = false,
-        ft = { "tex", "latex" },
-        opts = {},
-    },
-    {
-        "3rd/image.nvim",
-        build = false,
-        enabled = not (vim.g.vscode or vim.g.neovide),
-        opts = {
-            backend = "kitty",
-            processor = "magick_rock", -- or "magick_cli"
-            integrations = {
-                markdown = {
-                    only_render_image_at_cursor = true,
-                },
-            },
-        },
-    },
 }
 
 return M
