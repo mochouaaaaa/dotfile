@@ -116,7 +116,7 @@ local window_rules = {
 	},
 	{
 		name = "global-float",
-		match = { class = "org.remmina.Remmina|wemeetapp|.virt-manager-wrapped" },
+		match = { class = "org.remmina.Remmina|wemeetapp|.virt-manager-wrapped|cc-switch|io.github.hkdb.Aerion" },
 		float = true,
 	},
 	{ name = "center-xdg-floats", match = { float = true, xwayland = false }, center = true },
@@ -177,6 +177,7 @@ local window_rules = {
 	{ match = { class = "^firefox$", title = "(我的足迹)" }, float = true },
 	{ match = { class = "^firefox$", title = "画中画" }, float = true },
 	{ match = { class = "^firefox$" }, workspace = "2" },
+	{ match = { class = "^(zen-beta|zen)$", title = "(设置|Settings)" }, float = true },
 
 	-- obs
 	{

@@ -37,7 +37,7 @@ end
 -- Use a per-user runtime socket instead of a shared /tmp path.
 local global_keymaps = {
 	{ mainMod .. "+CTRL+T", hl.dsp.exec_cmd("kitty --single-instance --listen-on=unix:$XDG_RUNTIME_DIR/kitty") },
-	{ mainMod .. "+CTRL+E", hl.dsp.exec_cmd("nautilus") },
+	{ mainMod .. "+CTRL+E", hl.dsp.exec_cmd("luciole") },
 	{ mainMod .. "+CTRL+F", hl.dsp.window.float() },
 	{ mainMod .. "+G", hl.dsp.group.toggle() },
 
