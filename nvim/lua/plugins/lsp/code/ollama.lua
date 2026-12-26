@@ -3,6 +3,7 @@ local utils = require("util.keymap")
 return {
 	{
 		"saghen/blink.cmp",
+		optional = true,
 		opts = { completion = { trigger = { prefetch_on_insert = false } } },
 	},
 	{
